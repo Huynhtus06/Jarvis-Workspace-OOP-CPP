@@ -12,6 +12,34 @@
 - **Đóng gói (Encapsulation):** Toàn bộ thuộc tính trạng thái 3D, kết nối mạng UDP (`PacketPeerUDP`), bộ đếm thời gian và logic điều khiển giao diện được đóng gói bên trong lớp `MainWorkspaceCpp`.
 - **Đa hình (Polymorphism):** Ghi đè (override) các phương thức vòng đời chuẩn `_ready()` và `_process(double delta)` của Engine.
 
+## Sơ đồ luồng dữ liệu & Cấu trúc mã nguồn
+
+```text
+[Webcam] ---> [Python: MediaPipe & OpenCV]
+                     |  (Gửi gói tin JSON qua UDP - Port 5005)
+                     v
+[Godot 4 UI] <---> [C++ GDExtension: MainWorkspaceCpp]
+                     |  (Đồng bộ trạng thái chế độ qua UDP - Port 5006)
+                     v
+            [Python Hand Tracker]
+```
+
+- `src/main_workspace.h` & `src/main_workspace.cpp`: Định nghĩa và triển khai lớp `MainWorkspaceCpp` (xử lý đồ họa 3D, carousel xoay giáp, âm thanh, UI và nhận gói tin UDP).
+- `src/register_types.h` & `src/register_types.cpp`: Đăng ký lớp C++ `MainWorkspaceCpp` vào hệ thống `ClassDB` của Godot Engine thông qua GDExtension.
+- `jarvis-workspace/main_workspace.tscn`: Scene chính kết nối các node giao diện 2D và không gian 3D với lõi C++.
+- `hand_tracker.py`: Module thị giác máy tính nhận diện 21 điểm khớp bàn tay (Hand Landmarks), phân tích cử chỉ và truyền tọa độ thời gian thực sang C++.
+
+## Bảng điều khiển bằng cử chỉ tay (Hand Gestures)
+
+| Chế độ (Mode) | Cử chỉ bàn tay | Hành động tương ứng trong Jarvis Workspace |
+| :--- | :--- | :--- |
+| **Hall of Armor** | **Xòe tay & Di chuyển ngang** | Xoay vòng trưng bày các bộ giáp 360 độ |
+| **Hall of Armor** | **Chụm / Mở hai ngón (Pinch)** | Phóng to / Thu nhỏ (Zoom) chi tiết bộ giáp đang chọn |
+| **Hall of Armor** | **Nắm tay (Fist)** | Khóa góc nhìn / Xác nhận chọn bộ giáp |
+| **Deep Work** | **Cử chỉ chuyển chế độ** | Chuyển đổi qua lại giữa không gian 3D và đồng hồ tập trung |
+
+*(Lưu ý: Bạn cũng có thể thao tác trực tiếp bằng chuột trên giao diện nếu không bật camera).*
+
 ## Hướng dẫn chạy chương trình
 1. **Chạy module nhận diện tay (Python):**
    - Cài thư viện: `pip install opencv-python mediapipe`
