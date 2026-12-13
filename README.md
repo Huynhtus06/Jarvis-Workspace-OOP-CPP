@@ -1,0 +1,21 @@
+# Jarvis Workspace 3D (OOP C++ & Godot 4)
+
+Đồ án môn **Lập trình hướng đối tượng (PHY10609)** — Không gian làm việc 3D tương tác lấy cảm hứng từ hệ thống J.A.R.V.I.S, xây dựng lõi xử lý bằng **C++ (GDExtension)** trên **Godot Engine 4** kết hợp nhận diện cử chỉ tay thời gian thực qua **Python (MediaPipe & OpenCV)**.
+
+## Tính năng chính
+- **Hall of Armor 3D:** Trưng bày và xoay mô hình giáp 360 độ, phóng to/thu nhỏ và chuyển đổi giữa các bộ giáp bằng cử chỉ bàn tay.
+- **Deep Work Pomodoro Timer:** Đồng hồ tập trung tích hợp âm thanh nền (White Noise, Thunderstorm, Alpha Waves) và hiệu ứng chuyển cảnh Arc Reactor.
+- **Giao tiếp UDP hai chiều:** Truyền nhận dữ liệu cử chỉ thời gian thực giữa Python (`port 5005`) và lõi C++ Godot (`port 5006`).
+
+## Kiến trúc Lập trình hướng đối tượng (OOP)
+- **Kế thừa (Inheritance):** Lớp `MainWorkspaceCpp` kế thừa trực tiếp từ lớp `Node3D` của Godot Engine thông qua thư viện `godot-cpp`.
+- **Đóng gói (Encapsulation):** Toàn bộ thuộc tính trạng thái 3D, kết nối mạng UDP (`PacketPeerUDP`), bộ đếm thời gian và logic điều khiển giao diện được đóng gói bên trong lớp `MainWorkspaceCpp`.
+- **Đa hình (Polymorphism):** Ghi đè (override) các phương thức vòng đời chuẩn `_ready()` và `_process(double delta)` của Engine.
+
+## Hướng dẫn chạy chương trình
+1. **Chạy module nhận diện tay (Python):**
+   - Cài thư viện: `pip install opencv-python mediapipe`
+   - Chạy script: `python hand_tracker.py`
+2. **Chạy giao diện 3D (Godot 4.3+):**
+   - Mở **Godot Engine**, chọn **Import** và trỏ tới file `jarvis-workspace/project.godot`.
+   - Nhấn phím **F5** để khởi chạy ứng dụng.
