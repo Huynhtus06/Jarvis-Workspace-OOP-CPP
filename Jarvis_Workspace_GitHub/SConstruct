@@ -1,0 +1,21 @@
+import os
+import sys
+
+# Mở cấu hình mặc định của godot-cpp
+env = SConscript("godot-cpp/SConstruct")
+
+# Thêm đường dẫn chứa file header C++
+env.Append(CPPPATH=["src/"])
+
+# Gom toàn bộ file .cpp trong thư mục src
+sources = Glob("src/*.cpp")
+
+# Chỉ định đường dẫn xuất file DLL sang project Godot UI
+library = env.SharedLibrary(
+    "../Godot_UI/jarvis-workspace/bin/win64/libjarvis{}{}".format(
+        env["suffix"], env["SHLIBSUFFIX"]
+    ),
+    source=sources,
+)
+
+Default(library)

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Vòng tròn tâm - Cyan đậm nét -->
+  <circle cx="128" cy="128" r="40" fill="none" stroke="#ffffff" stroke-width="20"/>
+  
+  <!-- Vòng ngoài nét đứt HUD -->
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#ffffff" stroke-width="12" stroke-dasharray="40 20"/>
+  
+  <!-- Các chốt bánh răng cài đặt -->
+  <path d="M128 16 L128 40 M128 240 L128 216 M16 128 L40 128 M240 128 L216 128 M48.8 48.8 L65.8 65.8 M207.2 207.2 L190.2 190.2 M48.8 207.2 L65.8 190.2 M207.2 48.8 L190.2 65.8" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+</svg>
