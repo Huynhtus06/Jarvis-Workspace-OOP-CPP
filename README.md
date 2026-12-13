@@ -4,7 +4,7 @@
 
 ## Tính năng chính
 - **Hall of Armor 3D:** Trưng bày và xoay mô hình giáp 360 độ, phóng to/thu nhỏ và chuyển đổi giữa các bộ giáp bằng cử chỉ bàn tay.
-- **Deep Work Pomodoro Timer:** Đồng hồ tập trung tích hợp âm thanh nền (White Noise, Thunderstorm, Alpha Waves) và hiệu ứng chuyển cảnh Arc Reactor.
+- **Deep Work Pomodoro Timer:** Đồng hồ tập trung tích hợp âm thanh nền (White Noise, Thunderstorm, Alpha Waves), đổi hình nền động và hiệu ứng chuyển cảnh Arc Reactor.
 - **Giao tiếp UDP hai chiều:** Truyền nhận dữ liệu cử chỉ thời gian thực giữa Python (`port 5005`) và lõi C++ Godot (`port 5006`).
 
 ## Kiến trúc Lập trình hướng đối tượng (OOP)
@@ -33,12 +33,18 @@
 
 | Chế độ (Mode) | Cử chỉ bàn tay | Hành động tương ứng trong Jarvis Workspace |
 | :--- | :--- | :--- |
-| **Hall of Armor** | **Xòe tay & Di chuyển ngang** | Xoay vòng trưng bày các bộ giáp 360 độ |
-| **Hall of Armor** | **Chụm / Mở hai ngón (Pinch)** | Phóng to / Thu nhỏ (Zoom) chi tiết bộ giáp đang chọn |
-| **Hall of Armor** | **Nắm tay (Fist)** | Khóa góc nhìn / Xác nhận chọn bộ giáp |
-| **Deep Work** | **Cử chỉ chuyển chế độ** | Chuyển đổi qua lại giữa không gian 3D và đồng hồ tập trung |
+| **Hall of Armor** | **Giơ 1 ngón trỏ & Di chuyển** | Rê con trỏ chuột ảo trên màn hình |
+| **Hall of Armor** | **Nhấn nhẹ 1 ngón trỏ (Tap)** | Chuyển đổi qua lại giữa các bộ giáp |
+| **Hall of Armor** | **Ngón trỏ chạm ngón cái (Pinch)** | Nhấp chuột (Click) chọn các nút chức năng |
+| **Hall of Armor** | **Chụm / Mở hai ngón tay** | Phóng to (Zoom In) / Thu nhỏ (Zoom Out) mô hình giáp |
+| **Hall of Armor** | **Xòe 5 ngón & Di chuyển ngang** | Xoay vòng trưng bày 360 độ *(đưa tay càng sát rìa màn hình tốc độ xoay càng nhanh)* |
+| **Deep Work** | **Giơ 1 ngón trỏ & Di chuyển** | Di chuyển con trỏ chuột ảo trên giao diện |
+| **Deep Work** | **Nhấn nhẹ 1 ngón trỏ (Tap)** | Nhấp chuột (Click) điều khiển Timer / Bảng nhạc |
+| **Deep Work** | **Giơ 2 ngón (trỏ + giữa) & Lướt** | Cuộn / lướt chọn số phút khi mở bảng **Setting Time** |
+| **Deep Work** | **Xòe bàn tay vuốt từ phải sang trái** | Đổi video hình nền (Background) |
+| **Deep Work** | **Xòe bàn tay đặt ngang vuốt từ dưới lên trên** | Thoát chế độ tập trung và quay lại **Hall of Armor** |
 
-*(Lưu ý: Bạn cũng có thể thao tác trực tiếp bằng chuột trên giao diện nếu không bật camera).*
+*(Lưu ý: Hệ thống cũng hỗ trợ thao tác trực tiếp bằng chuột máy tính khi không sử dụng camera).*
 
 ## Hướng dẫn chạy chương trình
 1. **Chạy module nhận diện tay (Python):**
